@@ -1,0 +1,33 @@
+import express, { Application } from 'express'
+import { appConfig, databaseConfig, isProd } from '@config'
+import routes from './routes'
+import { Logger, Database } from './services'
+import { AppConfig } from '@typings/interface'
+
+export default class Server {
+  private readonly app: Application
+  private readonly config: AppConfig
+  private readonly database: Database
+  public readonly logger
+
+  public constructor() {
+    this.app = express()
+    this.database = new Database(databaseConfig)
+    this.config = appConfig
+    this.logger = new Logger(this.config.loggerColors, isProd)
+  }
+
+  private async setup(): Promise<void> {
+    this.database
+      .connect()
+      .then(() => this.logger.info('✌ DB loaded and connected!'))
+    this.app.use('/', routes)
+  }
+
+  public async start(): Promise<void> {
+    await this.setup()
+    this.app.listen(this.config.port, () => {
+      this.logger.info(`API is serving at port: ${this.config.port}`)
+    })
+  }
+}

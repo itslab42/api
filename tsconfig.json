@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "moduleResolution": "Node",
+    "lib": ["ESNext", "ESNext.AsyncIterable"],
+    "esModuleInterop": true,
+    "allowJs": true,
+    "strict": true,
+    "experimentalDecorators": true,
+    "noEmitOnError": true,
+    "baseUrl": ".",
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@config": ["src/config"],
+      "@typings/*": ["src/typings/*"],
+      "@services/*": ["src/services/*"]
+    }
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}
