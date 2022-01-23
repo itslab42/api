@@ -18,9 +18,9 @@ export default class Server {
   }
 
   private async setup(): Promise<void> {
-    this.database
+    await this.database
       .connect()
-      .then(() => this.logger.info('✌ DB loaded and connected!'))
+      .then(() => this.logger.info('DB loaded and connected!'))
     this.app.use('/', routes)
   }
 
