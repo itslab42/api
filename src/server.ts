@@ -1,8 +1,8 @@
-import express, { Application } from 'express'
+import express, { Application, json } from 'express'
 import { appConfig, databaseConfig, isProd } from '@config'
+import { AppConfig } from '@typings/interface'
 import routes from './routes'
 import { Logger, Database } from './services'
-import { AppConfig } from '@typings/interface'
 
 export default class Server {
   private readonly app: Application
@@ -21,6 +21,7 @@ export default class Server {
     await this.database
       .connect()
       .then(() => this.logger.info('DB loaded and connected!'))
+    this.app.use(json())
     this.app.use('/', routes)
   }
 
