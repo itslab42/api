@@ -5,3 +5,10 @@ export enum ColorCode {
   Green = '\x1b[32m',
   Blue = '\x1b[34m'
 }
+
+export enum HttpStatusCode {
+  OK = 200,
+  BAD_REQUEST = 400,
+  NOT_FOUND = 404,
+  INTERNAL_SERVER = 500
+}

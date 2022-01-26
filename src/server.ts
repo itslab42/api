@@ -3,6 +3,7 @@ import { appConfig, databaseConfig, isProd } from '@config'
 import { AppConfig } from '@typings/interface'
 import routes from './routes'
 import { Logger, Database } from './services'
+import { ErrorHandler } from './middlewares/ErrorHandler'
 
 export default class Server {
   private readonly app: Application
@@ -23,6 +24,7 @@ export default class Server {
       .then(() => this.logger.info('DB loaded and connected!'))
     this.app.use(json())
     this.app.use('/', routes)
+    this.app.use(ErrorHandler)
   }
 
   public async start(): Promise<void> {
