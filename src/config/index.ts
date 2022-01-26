@@ -1,6 +1,6 @@
 import 'dotenv/config'
 import { ColorCode } from '@typings/enum'
-import { AppConfig, DatabaseConfig } from '@typings/interface'
+import { AppConfig, ArgonOptions, DatabaseConfig } from '@typings/interface'
 
 export const isProd: boolean =
   process.env.NODE_ENV?.toLowerCase() === 'production'
@@ -18,6 +18,12 @@ export const appConfig: AppConfig = {
     debug: isProd ? '' : ColorCode.Blue
   }
 }
+
+export const argonOptions: ArgonOptions = {
+  parallelism: 2
+}
+
+export const jwtSecret = 'Eop~dA-FI>[L673'
 
 export const databaseConfig: DatabaseConfig = {
   URL: process.env.MONGO_URL ?? 'mongodb://localhost:27017/helloware'

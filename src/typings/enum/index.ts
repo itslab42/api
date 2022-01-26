@@ -6,6 +6,20 @@ export enum ColorCode {
   Blue = '\x1b[34m'
 }
 
+export enum UserRole {
+  GUEST,
+  USER,
+  CUSTOMER,
+  ADMIN,
+  SYSTEM
+}
+
+export enum UserStatus {
+  UNVERIFIED,
+  ACTIVE,
+  BANNED
+}
+
 export enum HttpStatusCode {
   OK = 200,
   BAD_REQUEST = 400,

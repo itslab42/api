@@ -15,6 +15,10 @@ export interface DatabaseConfig {
   URL: string
 }
 
+export interface ArgonOptions {
+  parallelism: number
+}
+
 export interface APIErrorObject extends ErrorObject {
   HttpStatusCode: HttpStatusCode
   path?: string

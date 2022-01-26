@@ -8,7 +8,6 @@
     "baseUrl": ".",
     "allowJs": true,
     "lib": ["ESNext", "ESNext.AsyncIterable"],
-    "declaration": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "esModuleInterop": true,
@@ -21,6 +20,7 @@
     "paths": {
       "@config": ["src/config"],
       "@typings/*": ["src/typings/*"],
+      "@models/*": ["src/models/*"],
       "@services/*": ["src/services/*"]
     }
   },
