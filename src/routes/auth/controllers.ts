@@ -1,5 +1,5 @@
 import { Request, Response } from 'express'
-import { verify as verifyPassword, hash } from 'argon2'
+import { verify as verifyPassword } from 'argon2'
 import { UserModel } from '@models/User'
 import { sign } from 'jsonwebtoken'
 import { error as sendError } from '../../utils/response'
@@ -14,11 +14,12 @@ export const login = async (req: Request, res: Response) => {
   //   res.json({ success: false, message: 'Please enter valid password' })
 
   const userRecord = await UserModel.findOne({ email }).exec()
+  // @TODO error - user or password invalid
   if (!userRecord) {
     return sendError(res, 401, {
       code: 'UnAuthorised',
       HttpStatusCode: 401,
-      message: 'User not found'
+      message: 'username or password incorrect'
     })
     // @Todo - throw APIError instead of custom error
     // throw new APIError('Unauthorized', 401, 'User not registered')
@@ -43,7 +44,7 @@ export const login = async (req: Request, res: Response) => {
     return sendError(res, 401, {
       code: 'UnAuthorised',
       HttpStatusCode: 401,
-      message: 'Invalid Password'
+      message: 'username or password incorrect'
     })
     // throw new APIError('Unauthorized', 401, 'Invalid Password')
   }

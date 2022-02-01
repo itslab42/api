@@ -12,8 +12,7 @@ export const apiRoot: string =
 
 export const corsOptions: CorsOptions = {
   origin: isProd ? ['https://admin.arpitpatidar.com'] : 'http://localhost:3000',
-  methods: ['GET', 'POST'],
-  optionsSuccessStatus: 204
+  methods: ['GET', 'POST']
 }
 
 export const appConfig: AppConfig = {
