@@ -1,12 +1,20 @@
 import 'dotenv/config'
 import { ColorCode } from '@typings/enum'
 import { AppConfig, ArgonOptions, DatabaseConfig } from '@typings/interface'
+import { CorsOptions } from 'cors'
 
 export const isProd: boolean =
   process.env.NODE_ENV?.toLowerCase() === 'production'
 
 export const apiRoot: string =
-  process.env.API_ROOT ?? 'https://api.arpitpatidar.com'
+  `http://${process.env.API_HOST}:${process.env.PORT}` ??
+  'https://api.arpitpatidar.com'
+
+export const corsOptions: CorsOptions = {
+  origin: isProd ? ['https://admin.arpitpatidar.com'] : 'http://localhost:3000',
+  methods: ['GET', 'POST'],
+  optionsSuccessStatus: 204
+}
 
 export const appConfig: AppConfig = {
   port: process.env.PORT ? Number(process.env.PORT) : 3000,
