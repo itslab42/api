@@ -10,9 +10,9 @@
   "scripts": {
     "prepare": "husky install",
     "watch": "tsc -w",
-    "dev": "cross-env NODE_ENV=dev tsc-watch --onSuccess 'yarn parse:ts'",
-    "parse:ts": "tsconfig-replace-paths -p tsconfig.json && node dist",
-    "compile": "rm -rf dist && tsc && tsconfig-replace-paths -p tsconfig.json",
+    "dev": "cross-env NODE_ENV=dev tsc-watch --onSuccess \"yarn parse:ts\"",
+    "parse:ts": "tsc-alias -p tsconfig.json && node dist",
+    "compile": "rm -rf dist && tsc && tsc-alias -p tsconfig.json",
     "start": "cross-env NODE_ENV=production node dist",
     "lint": "yarn lint:js && yarn lint:prettier",
     "lint:js": "eslint --ext \".js,.ts\" --ignore-path .gitignore .",
@@ -46,8 +46,8 @@
     "lint-staged": "^12.3.1",
     "nodemon": "^2.0.15",
     "prettier": "^2.5.1",
-    "tsc-watch": "^4.6.0",
-    "tsconfig-replace-paths": "^0.0.11"
+    "tsc-alias": "^1.5.0",
+    "tsc-watch": "^4.6.0"
   },
   "engines": {
     "node": ">= 16.6.0"
