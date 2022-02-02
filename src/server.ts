@@ -1,4 +1,4 @@
-import express, { Application, json } from 'express'
+import express, { Application, json, urlencoded } from 'express'
 import cors from 'cors'
 import { appConfig, corsOptions, databaseConfig, isProd } from '@config'
 import { AppConfig } from '@typings/interface'
@@ -24,6 +24,7 @@ export default class Server {
       .connect()
       .then(() => this.logger.info('DB loaded and connected!'))
     this.app.use(json())
+    this.app.use(urlencoded({ extended: true }))
     this.app.use(cors(corsOptions))
     this.app.use('/', routes)
     this.app.use(ErrorHandler)
