@@ -7,11 +7,11 @@ export enum ColorCode {
 }
 
 export enum UserRole {
-  GUEST,
-  USER,
-  CUSTOMER,
-  ADMIN,
-  SYSTEM
+  GUEST = 'guest',
+  USER = 'user',
+  CUSTOMER = 'customer',
+  ADMIN = 'admin',
+  SYSTEM = 'system'
 }
 
 export enum UserStatus {

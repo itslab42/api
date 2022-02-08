@@ -13,7 +13,7 @@ export class User {
   public username: string
 
   @prop({ default: UserRole.USER, enum: UserRole })
-  public role: number
+  public role: string
 
   @prop({ default: UserStatus.ACTIVE, enum: UserStatus })
   public status: number
