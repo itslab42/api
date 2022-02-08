@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express'
 import { isCelebrateError } from 'celebrate'
-import { APIError } from '../errors/APIError'
+import { APIError } from '@errors'
 import { error as sendError } from '../utils/response'
 
 export const ErrorHandler = (
@@ -9,13 +9,18 @@ export const ErrorHandler = (
   response: Response,
   next: NextFunction
 ) => {
+  // @TODO - joi error handling
+  // if (!email || !/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(email))
+  //   res.json({ success: false, message: 'Please enter valid email' })
+  // if (!password)
+  //   res.json({ success: false, message: 'Please enter valid password' })
+
   if (error instanceof APIError) {
-    console.log(error)
     return sendError(response, error.HttpStatusCode, error.getDataObject())
   } else if (isCelebrateError(error)) {
     return sendError(response, 403, {
-      code: 'Forbidden',
-      HttpStatusCode: 403,
+      code: 'Bad Request',
+      HttpStatusCode: 400,
       message: error.message
     })
   }
