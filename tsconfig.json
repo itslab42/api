@@ -8,6 +8,7 @@
     "baseUrl": ".",
     "allowJs": true,
     "lib": ["ESNext", "ESNext.AsyncIterable"],
+    "typeRoots": ["./src/types", "./node_modules/@types"],
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "esModuleInterop": true,

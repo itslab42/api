@@ -22,6 +22,16 @@ export const login = asyncHandler(async (req: Request, res: Response) => {
       jwtSecret,
       { expiresIn: '3d' }
     )
-    res.json({ token })
+    res.status(201).json({ token })
   } else throw new UnauthorizedError('Username or Password incorrect')
+})
+
+export const purge = asyncHandler(async (req: Request, res: Response) => {
+  // @Todo - better error handling
+  const response = await UserModel.findByIdAndUpdate(req.user._id, {
+    secret: Math.random().toString(32).substring(2)
+  }).exec()
+
+  if (response) res.json({ message: 'access token has been purged' })
+  else throw new Error('something is wrong with mongodb')
 })

@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import { celebrate, Joi } from 'celebrate'
-import { login } from './controllers'
+import { login, purge } from './controllers'
+import { authorize } from '@services/Auth'
 
 const router = Router()
 
@@ -18,5 +19,7 @@ router.post(
   }),
   login
 )
+
+router.delete('/token', authorize(), purge)
 
 export default router
