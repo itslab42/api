@@ -6,9 +6,9 @@ import { CorsOptions } from 'cors'
 export const isProd: boolean =
   process.env.NODE_ENV?.toLowerCase() === 'production'
 
-export const apiRoot: string =
-  `http://${process.env.API_HOST}:${process.env.PORT}` ??
-  'https://api.arpitpatidar.com'
+export const apiRoot: string = isProd
+  ? `https://${process.env.API_HOST}`
+  : `http://${process.env.API_HOST}:${process.env.PORT}`
 
 export const corsOptions: CorsOptions = {
   origin: isProd ? ['https://admin.arpitpatidar.com'] : 'http://localhost:3000',
