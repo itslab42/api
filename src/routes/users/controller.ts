@@ -1,5 +1,59 @@
 import { Request, Response } from 'express'
+import asyncHandler from 'express-async-handler'
+import { UserModel } from '@models'
+import { APIError, Conflict } from '@errors'
+import { hash } from 'argon2'
+import { BadRequest } from '../../errors/BadRequest'
 
 export const showMe = (req: Request, res: Response) => {
   res.json(req.user)
 }
+
+export const checkEmail = asyncHandler(async (req: Request, res: Response) => {
+  const { email } = req.query
+
+  const user = await UserModel.findOne({ email }).exec()
+  if (!user) res.json({ message: 'email available' })
+  else throw new Conflict('This emails is taken. Try another')
+})
+
+export const checkUsername = asyncHandler(
+  async (req: Request, res: Response) => {
+    const { username } = req.query
+
+    const user = await UserModel.findOne({ username }).exec()
+    if (!user) res.json({ message: 'username available' })
+    else throw new Conflict('This username is taken. Try another')
+  }
+)
+
+export const create = asyncHandler(async (req: Request, res: Response) => {
+  const { role, username, email, password } = req.body
+
+  const user = await UserModel.findOne({
+    $or: [{ username }, { email }]
+  }).exec()
+  if (user)
+    throw new BadRequest(
+      user.username === username
+        ? 'Username already in use'
+        : 'Email already in use'
+    )
+
+  const passHash = await hash(password)
+  const userRecord = await UserModel.create({
+    username,
+    role,
+    email,
+    password: passHash
+  })
+  await userRecord.save()
+  res.json({ message: 'User created successfully' })
+})
+
+export const index = asyncHandler(async (req: Request, res: Response) => {
+  const { role } = req.query
+
+  const users = await UserModel.findByRole(role as string)
+  res.json({ data: users })
+})

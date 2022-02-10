@@ -1,4 +1,4 @@
-import { getModelForClass, prop } from '@typegoose/typegoose'
+import { getModelForClass, prop, ReturnModelType } from '@typegoose/typegoose'
 import { UserRole, UserStatus } from '@typings/enum'
 
 export class User {
@@ -26,11 +26,23 @@ export class User {
   })
   public email: string
 
-  @prop({ required: true })
+  @prop({
+    required: true,
+    minlength: 8,
+    validate:
+      /^.*(?=.{8,})(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[&"'(\-_)=~#{[|`\\^@\]}$*¨£µ%,;:!?./§+]).*$/
+  })
   public password: string
 
   @prop({ default: Math.random().toString(32).substring(2) })
   public secret: string
+
+  public static async findByRole(
+    this: ReturnModelType<typeof User>,
+    role: string
+  ) {
+    return this.find({ role }).exec()
+  }
 }
 
 export const UserModel = getModelForClass(User)
