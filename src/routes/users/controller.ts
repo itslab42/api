@@ -57,3 +57,14 @@ export const index = asyncHandler(async (req: Request, res: Response) => {
   const users = await UserModel.findByRole(role as string)
   res.json({ data: users })
 })
+
+export const purge = asyncHandler(async (req: Request, res: Response) => {
+  const { _id } = req.params
+
+  try {
+    await UserModel.deleteOne({ _id })
+    res.json({ message: 'User deleted successfully' })
+  } catch (error) {
+    throw new APIError('Error', 500, 'something went wrong')
+  }
+})

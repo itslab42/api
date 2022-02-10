@@ -1,6 +1,13 @@
 import { Router } from 'express'
 import { celebrate, Joi } from 'celebrate'
-import { checkEmail, checkUsername, create, showMe, index } from './controller'
+import {
+  checkEmail,
+  checkUsername,
+  create,
+  showMe,
+  index,
+  purge
+} from './controller'
 import { authorize } from '@services/Auth'
 
 const router = Router()
@@ -54,6 +61,19 @@ router.post(
   }),
   authorize(['admin']),
   create
+)
+
+router.delete(
+  '/:_id',
+  celebrate({
+    params: {
+      _id: Joi.string()
+        .regex(/^[0-9a-fA-F]{24}$/)
+        .required()
+    }
+  }),
+  authorize(['admin', 'customer']),
+  purge
 )
 
 export default router
