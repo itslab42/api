@@ -1,9 +1,14 @@
 import { Request, Response } from 'express'
 import asyncHandler from 'express-async-handler'
 import { UserModel } from '@models'
-import { APIError, Conflict } from '@errors'
-import { hash } from 'argon2'
-import { BadRequest } from '../../errors/BadRequest'
+import {
+  APIError,
+  BadRequest,
+  Conflict,
+  InternalError,
+  UnauthorizedError
+} from '@errors'
+import { hash, verify } from 'argon2'
 
 export const showMe = (req: Request, res: Response) => {
   res.json(req.user)
@@ -78,6 +83,37 @@ export const update = asyncHandler(async (req: Request, res: Response) => {
   if (response) res.json({ message: 'User update successful' })
   else throw new APIError('Internal', 500, 'something went wrong')
 })
+
+export const updatePassword = asyncHandler(
+  async (req: Request, res: Response) => {
+    const { _id } = req.params
+    const { currentPassword, newPassword } = req.body
+
+    const user = await UserModel.findById({ _id }).exec()
+    if (user) {
+      const validPassword = await verify(user.password, currentPassword)
+      if (user._id.toString() !== req.user._id)
+        throw new UnauthorizedError(
+          'You are not allowed to other user password'
+        )
+      if (!validPassword)
+        throw new UnauthorizedError('Incorrect current Password ')
+      if (currentPassword === newPassword)
+        throw new BadRequest(
+          'New Password Must be different than current Password'
+        )
+
+      const hashedPassword = await hash(newPassword)
+
+      const response = await UserModel.findByIdAndUpdate(req.user._id, {
+        password: hashedPassword
+      }).exec()
+
+      if (response) res.json({ message: 'Password updated successfully' })
+      else throw new InternalError()
+    } else throw new UnauthorizedError('User not found')
+  }
+)
 
 export const purge = asyncHandler(async (req: Request, res: Response) => {
   const { _id } = req.params

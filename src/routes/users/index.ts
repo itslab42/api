@@ -8,7 +8,8 @@ import {
   index,
   getById,
   purge,
-  update
+  update,
+  updatePassword
 } from './controller'
 import { authorize } from '@services/Auth'
 
@@ -97,6 +98,28 @@ router.put(
     }
   }),
   update
+)
+
+router.put(
+  '/:_id/password',
+  celebrate({
+    body: Joi.object({
+      currentPassword: Joi.string().required(),
+      newPassword: Joi.string()
+        .regex(
+          /^.*(?=.{8,})(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[&"'(\-_)=~#{[|`\\^@\]}$*¨£µ%,;:!?./§+]).*$/
+        )
+        .required(),
+      repeatPassword: Joi.string().valid(Joi.ref('newPassword')).required()
+    }),
+    params: Joi.object({
+      _id: Joi.string()
+        .regex(/^[0-9a-fA-F]{24}$/)
+        .required()
+    })
+  }),
+  authorize(['customer', 'admin']),
+  updatePassword
 )
 
 router.delete(
