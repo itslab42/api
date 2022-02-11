@@ -1,4 +1,6 @@
 export * from './APIError'
+export * from './BadRequest'
 export * from './Conflict'
 export * from './Forbidden'
+export * from './InternalError'
 export * from './UnauthorizedError'
