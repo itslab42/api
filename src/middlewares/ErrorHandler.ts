@@ -14,7 +14,7 @@ export const ErrorHandler = (
   //   res.json({ success: false, message: 'Please enter valid email' })
   // if (!password)
   //   res.json({ success: false, message: 'Please enter valid password' })
-
+  console.log(error)
   if (error instanceof APIError) {
     return sendError(response, error.HttpStatusCode, error.getDataObject())
   } else if (isCelebrateError(error)) {

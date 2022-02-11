@@ -6,11 +6,40 @@ import {
   create,
   showMe,
   index,
-  purge
+  getById,
+  purge,
+  update
 } from './controller'
 import { authorize } from '@services/Auth'
 
 const router = Router()
+
+router.get(
+  '/',
+  celebrate({
+    query: {
+      role: Joi.string().valid('user', 'customer').required()
+    }
+  }),
+  authorize(['admin']),
+  index
+)
+
+router.get(
+  '/byId/:_id',
+  celebrate({
+    params: {
+      _id: Joi.string()
+        .regex(/^[0-9a-fA-F]{24}$/)
+        .required()
+    }
+  }),
+  authorize(['admin', 'customer']),
+  // @todo - customer can only get users, admins can get users and customers
+  getById
+)
+
+router.get('/me', authorize(), showMe)
 
 router.get(
   '/checkEmailAvailability',
@@ -32,19 +61,6 @@ router.get(
   checkUsername
 )
 
-router.get('/me', authorize(), showMe)
-
-router.get(
-  '/index',
-  celebrate({
-    query: {
-      role: Joi.string().valid('user', 'customer').required()
-    }
-  }),
-  authorize(['admin']),
-  index
-)
-
 router.post(
   '/create',
   celebrate({
@@ -63,6 +79,26 @@ router.post(
   create
 )
 
+router.put(
+  '/:_id',
+  celebrate({
+    body: {
+      user: Joi.object({
+        username: Joi.string().min(3),
+        email: Joi.string().email(),
+        status: Joi.number().valid(0, 1, 2).required(),
+        role: Joi.string().valid('user', 'customer', 'admin').required()
+      })
+    },
+    params: {
+      _id: Joi.string()
+        .regex(/^[0-9a-fA-F]{24}$/)
+        .required()
+    }
+  }),
+  update
+)
+
 router.delete(
   '/:_id',
   celebrate({
@@ -73,6 +109,7 @@ router.delete(
     }
   }),
   authorize(['admin', 'customer']),
+  // @Todo - customer cannot delete admin and admin cannot delete users
   purge
 )
 
