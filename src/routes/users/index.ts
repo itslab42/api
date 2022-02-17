@@ -9,7 +9,10 @@ import {
   getById,
   purge,
   update,
-  updatePassword
+  updatePassword,
+  indexGuest,
+  createGuest,
+  purgeGuests
 } from './controller'
 import { authorize } from '@services/Auth'
 
@@ -22,7 +25,8 @@ router.get(
       role: Joi.string().valid('user', 'customer').required()
     }
   }),
-  authorize(['admin']),
+  // if customer only share this users
+  authorize(['admin', 'customer']),
   index
 )
 
@@ -134,6 +138,41 @@ router.delete(
   authorize(['admin', 'customer']),
   // @Todo - customer cannot delete admin and admin cannot delete users
   purge
+)
+
+router.get('/guest', authorize(['customer']), indexGuest)
+
+router.post(
+  '/create/guest',
+  celebrate({
+    body: Joi.object({
+      name: Joi.string().required(),
+      email: Joi.string().email(),
+      number: Joi.number(),
+      mac: Joi.string()
+        .regex(/^([0-9a-fA-F]{2}[:-]?){5}([0-9a-fA-F]{2})$/)
+        .required(),
+      user: Joi.string()
+        .regex(/^[0-9a-fA-F]{24}$/)
+        .required(),
+      fields: Joi.object()
+    })
+  }),
+  authorize(['customer']),
+  createGuest
+)
+//@Todo - only customer that create the guest can delete him
+router.delete(
+  '/guests/:_id',
+  celebrate({
+    params: {
+      _id: Joi.string()
+        .regex(/^[0-9a-fA-F]{24}$/)
+        .required()
+    }
+  }),
+  authorize(['customer']),
+  purgeGuests
 )
 
 export default router

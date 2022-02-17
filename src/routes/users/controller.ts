@@ -1,6 +1,6 @@
 import { Request, Response } from 'express'
 import asyncHandler from 'express-async-handler'
-import { UserModel } from '@models'
+import { UserModel, GuestModel } from '@models'
 import {
   APIError,
   BadRequest,
@@ -121,6 +121,49 @@ export const purge = asyncHandler(async (req: Request, res: Response) => {
   try {
     await UserModel.deleteOne({ _id })
     res.json({ message: 'User deleted successfully' })
+  } catch (error) {
+    throw new APIError('Error', 500, 'something went wrong')
+  }
+})
+
+// to do check again
+export const indexGuest = asyncHandler(async (req: Request, res: Response) => {
+  const guests = await GuestModel.find({ user: req.user._id })
+  res.json({ data: guests })
+})
+
+export const createGuest = asyncHandler(async (req: Request, res: Response) => {
+  const { name, email, number, mac, user, fields } = req.body
+  if (email || number) {
+    const guest = await GuestModel.findOne({
+      $or: [{ email }, { number }]
+    }).exec()
+    if (guest)
+      throw new BadRequest(
+        guest.number === number
+          ? 'Number already in use'
+          : 'Email already in use'
+      )
+
+    const GuestRecord = await GuestModel.create({
+      name,
+      email,
+      number,
+      mac,
+      user,
+      fields
+    })
+    await GuestRecord.save()
+    res.json({ message: 'Guest created successfully' })
+  } else throw new BadRequest('Either Email or Number is required')
+})
+
+export const purgeGuests = asyncHandler(async (req: Request, res: Response) => {
+  const { _id } = req.params
+
+  try {
+    await GuestModel.deleteOne({ _id })
+    res.json({ message: 'Guest deleted successfully' })
   } catch (error) {
     throw new APIError('Error', 500, 'something went wrong')
   }
