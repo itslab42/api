@@ -11,7 +11,9 @@ export const apiRoot: string = isProd
   : `http://${process.env.API_HOST}:${process.env.PORT}`
 
 export const corsOptions: CorsOptions = {
-  origin: isProd ? ['https://admin.arpitpatidar.com'] : 'http://localhost:3000',
+  origin: isProd
+    ? ['https://admin.arpitpatidar.com', 'https://dash.arpitpatidar.com']
+    : 'http://localhost:3000',
   methods: ['GET', 'POST', 'DELETE', 'PUT']
 }
 
