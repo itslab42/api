@@ -154,7 +154,10 @@ export const createGuest = asyncHandler(async (req: Request, res: Response) => {
       fields
     })
     await GuestRecord.save()
-    res.json({ message: 'Guest created successfully' })
+    res.json({
+      _id: GuestRecord._id.toString(),
+      message: 'Guest created successfully'
+    })
   } else throw new BadRequest('Either Email or Number is required')
 })
 

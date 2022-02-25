@@ -1,6 +1,11 @@
 import 'dotenv/config'
 import { ColorCode } from '@typings/enum'
-import { AppConfig, ArgonOptions, DatabaseConfig } from '@typings/interface'
+import {
+  AppConfig,
+  ArgonOptions,
+  DatabaseConfig,
+  TwilioConfig
+} from '@typings/interface'
 import { CorsOptions } from 'cors'
 
 export const isProd: boolean =
@@ -40,4 +45,12 @@ export const jwtSecret = 'Eop~dA-FI>[L673'
 
 export const databaseConfig: DatabaseConfig = {
   URL: process.env.MONGO_URL ?? 'mongodb://localhost:27017/helloware'
+}
+
+export const twilioConfig: TwilioConfig = {
+  // @todo - fix this
+  accountSid: process.env.ACCOUNT_SID ?? '',
+  authToken: process.env.AUTH_TOKEN ?? '',
+  smsKey: process.env.SMS_SECRET_KEY ?? '',
+  phoneNumber: process.env.TWILIO_PHONE_NUMBER ?? ''
 }

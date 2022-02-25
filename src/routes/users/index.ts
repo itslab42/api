@@ -148,7 +148,7 @@ router.post(
     body: Joi.object({
       name: Joi.string().required(),
       email: Joi.string().email(),
-      number: Joi.number(),
+      number: Joi.string(),
       mac: Joi.string()
         .regex(/^([0-9a-fA-F]{2}[:-]?){5}([0-9a-fA-F]{2})$/)
         .required(),
@@ -158,7 +158,6 @@ router.post(
       fields: Joi.object()
     })
   }),
-  authorize(['customer']),
   createGuest
 )
 //@Todo - only customer that create the guest can delete him

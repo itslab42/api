@@ -25,3 +25,10 @@ export interface APIErrorObject extends ErrorObject {
   method?: string
   requestCode?: string
 }
+
+export interface TwilioConfig {
+  accountSid: string
+  authToken: string
+  smsKey: string
+  phoneNumber: string
+}
