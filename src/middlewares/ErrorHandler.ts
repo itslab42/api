@@ -18,7 +18,7 @@ export const ErrorHandler = (
   if (error instanceof APIError) {
     return sendError(response, error.HttpStatusCode, error.getDataObject())
   } else if (isCelebrateError(error)) {
-    return sendError(response, 403, {
+    return sendError(response, 400, {
       code: 'Bad Request',
       HttpStatusCode: 400,
       message: error.message
